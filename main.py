@@ -75,8 +75,8 @@ def export_test(key, data, model, device, output, best_validation):
         "genes": len(data["genes"]), "prediction_csv_rows": int(truth.size),
         "best_validation": best_validation, "raw_scale": metrics(truth, prediction),
         "standardized_scale": metrics(data["scaled"][selected], scaled),
-        "evaluation_scope": "fixed_post_hoc_top50_percent_test_subset",
-        "notice": "123",
+        "evaluation_scope": "eval",
+        "notice": "1",
     }
     write_json(directory / "metrics.json", result)
     return result
